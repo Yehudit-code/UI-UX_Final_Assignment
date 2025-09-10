@@ -1,23 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Business - Media</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
+  <style>
+    body {
+      font-family: 'Baloo 2', cursive;
+      background: linear-gradient(135deg, #fcb69f, #ffdde1);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    nav {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      margin: 0 5px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .intro-text {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      padding: 0 20px;
+    }
+
+    .intro-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .intro-text p {
+      font-size: 1.2rem;
+    }
+
+    .btn-custom {
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-gallery {
+      background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+      color: #fff;
+    }
+
+    .btn-gallery:hover {
+      opacity: 0.8;
+    }
+
+    .btn-start {
+      background: linear-gradient(45deg, #fbc2eb, #a6c1ee);
+      color: #fff;
+    }
+
+    .btn-start:hover {
+      opacity: 0.8;
+    }
+
+    .carousel-item img {
+      border-radius: 15px;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    footer {
+      background-color: #222;
+      color: #fff;
+      padding: 30px 0;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    footer .social-icons a {
+      color: #fff;
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    footer .social-icons a:hover {
+      color: #fcb69f;
+      transform: scale(1.2);
+    }
+  </style>
 </head>
+
 <body>
   <header>
     <div class="logo">My Business</div>
     <nav>
-      <ul>
-        <li><a href="homepage.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="media.html">Media</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+      <div class="div-nav">
+        <div class="navbar"><a href="homepage.html">Home</a></div>
+        <div class="navbar"><a href="about.html">About</a></div>
+        <div class="navbar"><a href="media.html">Gallery</a></div>
+        <div class="navbar"><a href="faq.html">FAQ</a></div>
+        <div class="navbar"><a href="contact.html">Contact</a></div>
+      </div>
     </nav>
   </header>
 
@@ -34,12 +149,17 @@
   </main>
 
   <footer>
-    <p>Built by Yehudit © 2025</p>
-    <div class="socials">
-      <a href="#">LinkedIn</a> |
-      <a href="#">Facebook</a> |
-      <a href="#">YouTube</a>
+    <div class="container text-center">
+      <p>© 2025 Magic Moments. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#" target="_blank"><i class="fa-solid fa-globe"></i></a>
+        <a href="https://www.youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+      </div>
     </div>
   </footer>
+  <link href="./css/style.css" rel="stylesheet">
 </body>
+
 </html>

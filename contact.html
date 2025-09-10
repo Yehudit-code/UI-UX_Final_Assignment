@@ -3,47 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Business - Contact</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+  <title>Contact - Magic Moments</title>
+  <link rel="stylesheet" href="contact.css">
 </head>
 <body>
   <header>
-    <div class="logo">My Business</div>
+    <h1>Magic Moments ✨</h1>
     <nav>
-      <ul>
-        <li><a href="homepage.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="media.html">Media</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+      <a href="homepage.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html" class="active">Contact</a>
     </nav>
   </header>
 
   <main>
-    <h1>Contact Us</h1>
-    <form class="contact-form" action="thankyou.html" onsubmit="return validateForm()">
-      <label>Name:</label>
-      <input type="text" id="name" required>
+    <section class="contact-hero">
+      <h2>Let’s Connect</h2>
+      <p>I’d love to hear from you! Whether you’re ready to book a session or just want more information, feel free to reach out.</p>
+    </section>
 
-      <label>Email:</label>
-      <input type="email" id="email" required>
+    <section class="contact-container">
+      <form class="contact-form">
+        <label>
+          Your Name
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          Your Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn send">Send Message 📩</button>
+      </form>
 
-      <label>Message:</label>
-      <textarea id="message" required></textarea>
-
-      <button type="submit">Send</button>
-    </form>
+      <div class="contact-info">
+        <h3>Other Ways to Reach Me</h3>
+        <p>📧 <a href="mailto:hello@magicmoments.com">hello@magicmoments.com</a></p>
+        <p>📞 +1 (555) 123-4567</p>
+        <p>📍 Based in New York, available worldwide</p>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">Pinterest</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>Built by Yehudit © 2025</p>
-    <div class="socials">
-      <a href="#">LinkedIn</a> |
-      <a href="#">Facebook</a> |
-      <a href="#">YouTube</a>
+   <footer>
+    <div class="container text-center">
+      <p>© 2025 Magic Moments. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#" target="_blank"><i class="fa-solid fa-globe"></i></a>
+        <a href="https://www.youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+      </div>
     </div>
   </footer>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="./css/style.css" rel="stylesheet">
+
+  <script src="contact.js"></script>
 </body>
 </html>

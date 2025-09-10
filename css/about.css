@@ -1,0 +1,94 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  /* background: linear-gradient(to bottom, #fbc2eb, #a6c1ee); */
+  background: linear-gradient(135deg, #fcb69f, #ffdde1);
+
+  color: #fff;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0.5em 0 0.2em;
+  font-size: 2rem;
+}
+
+nav {
+  margin-bottom: 1em;
+}
+
+nav a {
+  display: inline-block;
+  margin: 0.3em;
+  padding: 0.6em 1em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.hero {
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 1em;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2em;
+  max-width: 1000px;
+  margin: 2em auto;
+  padding: 1em;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 1.5em;
+  backdrop-filter: blur(5px);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.cta-section {
+  margin: 3em auto;
+  padding: 2em;
+}
+
+.cta-buttons {
+  margin-top: 1em;
+}
+
+.btn {
+  display: inline-block;
+  margin: 0.5em;
+  padding: 0.8em 1.4em;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn.gallery {
+  background: linear-gradient(to right, #ff9a9e, #fecfef);
+}
+
+.btn.start {
+  background: linear-gradient(to right, #a18cd1, #fbc2eb);
+}
+
+footer {
+  padding: 1em;
+  font-size: 0.9rem;
+  background: rgba(7, 6, 6, 0.922);
+}

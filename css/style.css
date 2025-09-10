@@ -6,173 +6,298 @@
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Baloo 2', cursive;
+  /* הפונט המעודן שבחרת */
   line-height: 1.6;
-  background: #fff;
+  background: linear-gradient(135deg, #fcb69f, #ffdde1);
   color: #333;
+  margin: 0;
+  padding: 0;
 }
 
 /* ===================================
-   HEADER + NAV
+   HEADER
 =================================== */
 header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+header h1 {
+  font-size: 3rem;
+  color: #fff;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* ===================================
+   NAVBAR
+=================================== */
+/* Navbar */
+.div-nav {
+  padding: 0;
+  /* הסרת padding ברירת מחדל */
+  margin: 0;
+  /* הסרת margin ברירת מחדל */
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #333;
+  flex-direction: row;
+  /* פריטים בשורה */
+  justify-content: center;
+  gap: 20px;
+  /* רווח בין הפריטים */
+  /* flex-wrap: wrap;  */
+}
+
+nav ul li {
+  display: inline-block;
+  /* חשוב, שלא יתפרקו */
+}
+
+nav ul li a {
+  text-decoration: none;
   color: white;
+  background: rgba(255, 255, 255, 0.2);
   padding: 10px 20px;
+  border-radius: 25px;
+  transition: 0.3s;
 }
-header .logo {
-  font-size: 1.5em;
-  font-weight: bold;
-}
+
 nav ul {
   display: flex;
   list-style: none;
   gap: 15px;
 }
-nav a {
+
+/* איקון Burger – מוסתר במסך גדול */
+.burger {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: white;
+}
+
+/* nav ul li a:hover {
+  background: rgba(255,255,255,0.5);
+} */
+
+/* ====== Media Queries ====== */
+/* ברירת מחדל – תפריט רגיל */
+
+/* במסכים קטנים – מציגים burger ומסתירים תפריט */
+@media (max-width: 768px) {
+  .burger {
+    display: block;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    background: #333;
+    padding: 10px;
+  }
+
+  #menu-toggle:checked+.burger+nav ul {
+    display: flex;
+  }
+}
+
+/* .navbar {
+  display: inline-block !important;
+  margin: 0 5px;
+} */
+
+/* Tablets */
+/* @media (max-width: 1024px) {
+  header h1 { font-size: 2.5rem; }
+  .intro-text h2 { font-size: 2rem; }
+  .intro-text p { font-size: 1rem; }
+  nav ul li a { padding: 8px 15px; }
+} */
+
+/* Mobile landscape */
+/* @media (max-width: 768px) {
+  header h1 { font-size: 2rem; }
+  .intro-text h2 { font-size: 1.8rem; }
+  nav ul { gap: 5px; }
+  nav ul li a { padding: 6px 12px; font-size: 0.95rem; }
+  .btn-custom { padding: 10px 20px; font-size: 1rem; }
+} */
+
+/* Mobile portrait */
+/* Mobile portrait */
+/* @media (max-width: 480px) {
+  nav ul {
+    flex-direction: column; 
+    align-items: center;
+  }
+
+  nav ul li a {
+    width: 90%;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 0.9rem;
+  }
+
+  .btn-custom {
+    width: 80%;
+    font-size: 0.95rem;
+  }
+} */
+
+/* @media (max-width: 480px) {
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  nav ul li a {
+    width: 90%;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 0.9rem;
+  }
+} */
+
+
+/* nav {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px 20px;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.nav-container .logo {
+  color: white;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+}
+
+.nav-links li a {
   color: white;
   text-decoration: none;
-  transition: color 0.3s;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  border-radius: 25px;
+  transition: 0.3s;
 }
-nav a:hover {
-  color: gold;
+
+.nav-links li a:hover {
+  background: rgba(255, 255, 255, 0.5);
+} */
+
+/* Burger menu */
+/* .burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.burger div {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+} */
+
+/* ===================================
+   INTRO TEXT
+=================================== */
+.intro-text {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+  padding: 0 20px;
+}
+
+.intro-text h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.intro-text p {
+  font-size: 1.2rem;
+}
+
+/* Buttons */
+.btn-custom {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  margin: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-gallery {
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+  color: #fff;
+}
+
+.btn-gallery:hover {
+  opacity: 0.8;
+}
+
+.btn-start {
+  background: linear-gradient(45deg, #fbc2eb, #a6c1ee);
+  color: #fff;
+}
+
+.btn-start:hover {
+  opacity: 0.8;
+}
+
+/* ===================================
+   CAROUSEL
+=================================== */
+.carousel-item img {
+  border-radius: 15px;
+  height: 400px;
+  object-fit: cover;
 }
 
 /* ===================================
    FOOTER
 =================================== */
 footer {
-  text-align: center;
-  background: #f4f4f4;
-  padding: 15px;
-  margin-top: 30px;
-}
-
-/* ===================================
-   HOME PAGE
-=================================== */
-body {
-    font-family: 'Roboto', sans-serif;
-    background: linear-gradient(135deg, #fcb69f, #ffdde1);
-    margin: 0;
-    padding: 0;
-}
-
-/* Header */
-header {
-    text-align: center;
-    padding: 20px 0;
-}
-
-header h1 {
-    font-size: 3rem;
-    color: #fff;
-    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-}
-
-/* Navbar */
-nav {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-nav a {
-    text-decoration: none;
-    color: white;
-    background: rgba(255,255,255,0.2);
-    padding: 10px 20px;
-    margin: 0 5px;
-    border-radius: 25px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    background: rgba(255,255,255,0.5);
-}
-
-/* Intro Text */
-.intro-text {
-    text-align: center;
-    color: white;
-    margin-bottom: 30px;
-    padding: 0 20px;
-}
-
-.intro-text h2 {
-    font-size: 2.5rem;
-    margin-bottom: 15px;
-}
-
-.intro-text p {
-    font-size: 1.2rem;
-}
-
-/* Buttons */
-.btn-custom {
-    border: none;
-    border-radius: 25px;
-    padding: 12px 30px;
-    font-size: 1.1rem;
-    margin: 10px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn-gallery {
-    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
-    color: #fff;
-}
-
-.btn-gallery:hover {
-    opacity: 0.8;
-}
-
-.btn-start {
-    background: linear-gradient(45deg, #fbc2eb, #a6c1ee);
-    color: #fff;
-}
-
-.btn-start:hover {
-    opacity: 0.8;
-}
-
-/* קרוסלה */
-.carousel-item img {
-    border-radius: 15px;
-    height: 400px;
-    object-fit: cover;
-}
-
-/* Footer */
-footer {
-    background-color: #222;
-    color: #fff;
-    padding: 30px 0;
-    margin-top: 50px;
+  background-color: #222;
+  color: #fff;
+  padding: 30px 0;
+  margin-top: 50px;
 }
 
 footer p {
-    margin-bottom: 15px;
-    font-size: 1rem;
+  margin-bottom: 15px;
+  font-size: 1rem;
 }
 
 footer .social-icons a {
-    color: #fff;
-    font-size: 1.5rem;
-    margin: 0 10px;
-    transition: 0.3s;
-    text-decoration: none;
+  color: #fff;
+  font-size: 1.5rem;
+  margin: 0 10px;
+  transition: 0.3s;
+  text-decoration: none;
 }
 
 footer .social-icons a:hover {
-    color: #fcb69f;
-    transform: scale(1.2);
+  color: #fcb69f;
+  transform: scale(1.2);
 }
-
 
 /* ===================================
    ABOUT PAGE
@@ -190,11 +315,13 @@ footer .social-icons a:hover {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 10px;
 }
+
 .gallery img {
   width: 100%;
   cursor: pointer;
   transition: transform 0.3s;
 }
+
 .gallery img:hover {
   transform: scale(1.05);
 }
@@ -206,6 +333,7 @@ footer .social-icons a:hover {
   border-bottom: 1px solid #ccc;
   padding: 10px 0;
 }
+
 .faq-question {
   cursor: pointer;
   font-weight: bold;
@@ -214,22 +342,43 @@ footer .social-icons a:hover {
 /* ===================================
    CONTACT PAGE
 =================================== */
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+.contact-hero {
+  max-width: 700px;
+  margin: 2em auto;
+  padding: 1em;
 }
-.contact-form input,
-.contact-form textarea {
-  padding: 10px;
-  border: 1px solid #ccc;
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em;
+  max-width: 1000px;
+  margin: 2em auto;
+  padding: 1em;
 }
 
 /* ===================================
    RESPONSIVE DESIGN
 =================================== */
 @media (max-width: 768px) {
-  nav ul {
-    display: none; /* later replace with burger menu */
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    flex-direction: column;
+    width: 200px;
+    padding: 20px;
+    border-radius: 10px 0 0 10px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .burger {
+    display: flex;
   }
 }
