@@ -34,26 +34,12 @@ header h1 {
 /* ===================================
    NAVBAR
 =================================== */
-/* Navbar */
-.div-nav {
-  padding: 0;
-  /* הסרת padding ברירת מחדל */
-  margin: 0;
-  /* הסרת margin ברירת מחדל */
-  display: flex;
-  flex-direction: row;
-  /* פריטים בשורה */
-  justify-content: center;
-  gap: 20px;
-  /* רווח בין הפריטים */
-  /* flex-wrap: wrap;  */
-}
 
-nav ul li {
-  display: inline-block;
+/* nav ul li {
+  display: inline-block; */
   /* חשוב, שלא יתפרקו */
-}
-
+/* } */
+/* 
 nav ul li a {
   text-decoration: none;
   color: white;
@@ -61,13 +47,13 @@ nav ul li a {
   padding: 10px 20px;
   border-radius: 25px;
   transition: 0.3s;
-}
+} */
 
-nav ul {
+/* nav ul {
   display: flex;
   list-style: none;
   gap: 15px;
-}
+} */
 
 /* איקון Burger – מוסתר במסך גדול */
 .burger {
@@ -82,14 +68,6 @@ nav ul {
 @media (max-width: 768px) {
   .burger {
     display: block;
-  }
-
-  nav ul {
-    display: none;
-    flex-direction: column;
-    gap: 10px;
-    background: #333;
-    padding: 10px;
   }
 
   #menu-toggle:checked+.burger+nav ul {
@@ -416,7 +394,6 @@ footer {
   background: linear-gradient(90deg, rgba(255, 154, 158, 0.08), rgba(251, 194, 235, 0.06));
   cursor: pointer;
   color: black;
-  /* var(--textdark); */
   text-align: right;
 }
 
@@ -490,6 +467,7 @@ footer {
 
   .nav-links.active {
     transform: translateX(0);
+    
   }
 
   .burger {
