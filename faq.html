@@ -157,12 +157,21 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
+    <div class="container text-center">
       <p>© 2025 Magic Moments. All rights reserved.</p>
       <div class="social-icons">
-        <a href="#" aria-label="Website">Website</a>
-        <a href="#" aria-label="YouTube">YouTube</a>
-        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="https://magicmoments.com" target="_blank" aria-label="Website">
+          <i class="fa-solid fa-globe"></i>
+        </a>
+        <a href="https://www.youtube.com/@MagicMoments" target="_blank" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="https://twitter.com/magicmoments" target="_blank" aria-label="Twitter">
+          <i class="fa-brands fa-twitter"></i>
+        </a>
+        <a href="https://www.facebook.com/magicmoments" target="_blank" aria-label="Facebook">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
       </div>
     </div>
   </footer>
@@ -174,10 +183,8 @@
         button.addEventListener("click", () => {
           const answer = button.nextElementSibling;
 
-          // סוגר/פותח בלחיצה
           answer.classList.toggle("show");
 
-          // שינוי חץ למעלה/למטה
           button.querySelector("i").classList.toggle("fa-chevron-down");
           button.querySelector("i").classList.toggle("fa-chevron-up");
         });
@@ -186,8 +193,6 @@
   </script>
   <link href="./css/style.css" rel="stylesheet">
   <script src="./js/script.js"></script>
-
-  <!-- <script src="js/script.js" defer></script> -->
 </body>
 
 </html>
