@@ -4,151 +4,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Business - Media</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
-  <style>
-    body {
-      font-family: 'Baloo 2', cursive;
-      background: linear-gradient(135deg, #fcb69f, #ffdde1);
-      margin: 0;
-      padding: 0;
-    }
-
-    header {
-      text-align: center;
-      padding: 20px 0;
-    }
-
-    header h1 {
-      font-size: 3rem;
-      color: #fff;
-      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-    }
-
-    nav {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: white;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 10px 20px;
-      margin: 0 5px;
-      border-radius: 25px;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    .intro-text {
-      text-align: center;
-      color: white;
-      margin-bottom: 30px;
-      padding: 0 20px;
-    }
-
-    .intro-text h2 {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
-    }
-
-    .intro-text p {
-      font-size: 1.2rem;
-    }
-
-    .btn-custom {
-      border: none;
-      border-radius: 25px;
-      padding: 12px 30px;
-      font-size: 1.1rem;
-      margin: 10px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .btn-gallery {
-      background: linear-gradient(45deg, #ff9a9e, #fad0c4);
-      color: #fff;
-    }
-
-    .btn-gallery:hover {
-      opacity: 0.8;
-    }
-
-    .btn-start {
-      background: linear-gradient(45deg, #fbc2eb, #a6c1ee);
-      color: #fff;
-    }
-
-    .btn-start:hover {
-      opacity: 0.8;
-    }
-
-    .carousel-item img {
-      border-radius: 15px;
-      height: 400px;
-      object-fit: cover;
-    }
-
-    footer {
-      background-color: #222;
-      color: #fff;
-      padding: 30px 0;
-      margin-top: 50px;
-    }
-
-    footer p {
-      margin-bottom: 15px;
-      font-size: 1rem;
-    }
-
-    footer .social-icons a {
-      color: #fff;
-      font-size: 1.5rem;
-      margin: 0 10px;
-      transition: 0.3s;
-      text-decoration: none;
-    }
-
-    footer .social-icons a:hover {
-      color: #fcb69f;
-      transform: scale(1.2);
-    }
-  </style>
+  <title>Gallery - Magic Moments</title>
 </head>
 
 <body>
   <header>
-    <div class="logo">My Business</div>
+    <h1>Magic Moments ✨</h1>
     <nav>
-      <div class="div-nav">
-        <div class="navbar"><a href="homepage.html">Home</a></div>
-        <div class="navbar"><a href="about.html">About</a></div>
-        <div class="navbar"><a href="media.html">Gallery</a></div>
-        <div class="navbar"><a href="faq.html">FAQ</a></div>
-        <div class="navbar"><a href="contact.html">Contact</a></div>
-      </div>
+      <a href="homepage.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html" class="active">Gallery</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main>
-    <h1>Media Gallery</h1>
-    <section class="gallery">
-      <img src="https://via.placeholder.com/150" alt="Image 1">
-      <img src="https://via.placeholder.com/150" alt="Image 2">
-      <img src="https://via.placeholder.com/150" alt="Image 3">
+    <section class="gallery-hero">
+      <h2>My Gallery</h2>
+      <p>Every smile, every laugh, every place — captured in timeless images.</p>
     </section>
-    <section class="videos">
-      <iframe width="300" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+
+    <section class="gallery-grid">
+      <!-- אפשר להחליף את ה-src בתמונות האמיתיות שלך -->
+      <div class="gallery-item"><img src="images/DJI_0106.JPG" alt="Candid photo"></div>
+      <div class="gallery-item"><img src="images/IMG_2866.JPG" alt="Family session"></div>
+      <div class="gallery-item"><img src="images/IMG_2229.JPG" alt="Urban portrait"></div>
+      <div class="gallery-item"><img src="images/20230815_145912.jpg" alt="Urban portrait"></div>
+      <div class="gallery-item"><img src="images/IMG_2886.JPG" alt="Children portrait"></div>
+      <div class="gallery-item"><img src="images/IMG_2277.JPG" alt="Urban portrait"></div>
+      <div class="gallery-item"><img src="images/DJI_0128.JPG" alt="Urban portrait"></div>
+      <div class="gallery-item"><img src="images/IMG_2915.JPG" alt="Landscape view"></div>
+      <div class="gallery-item"><img src="images/DJI_0015.JPG" alt="Indoor lifestyle"></div>
+      <div class="gallery-item"><img src="images/IMG_2847.JPG" alt="Outdoor portrait"></div>
+      <div class="gallery-item"><img src="images/IMG_2260.JPG" alt="Urban portrait"></div>
+      <div class="gallery-item"><img src="images/DJI_0081.JPG" alt="Nature photo"></div>
+
     </section>
+    <section class="video-gallery">
+      <h2>Videos</h2>
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/PIrpZXSH-KA" title="Video 1" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/e9s_ipBq5XA" title="Video 2" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+      <span class="close">&times;</span>
+      <img class="lightbox-content" id="lightbox-img" alt="">
+      <!-- <a class="prev">&#10094;</a> -->
+      <a class="next">&#10095;</a>
+    </div>
+
   </main>
 
   <footer>
+    <p>© <span id="year"></span> Magic Moments — All rights reserved.</p>
+  </footer>
+  <!-- <footer>
     <div class="container text-center">
       <p>© 2025 Magic Moments. All rights reserved.</p>
       <div class="social-icons">
@@ -158,7 +82,12 @@
         <a href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
       </div>
     </div>
-  </footer>
+  </footer> -->
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script src="./js/script.js"></script>
   <link href="./css/style.css" rel="stylesheet">
 </body>
 

@@ -2,164 +2,196 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Business - FAQ</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FAQ — Magic Moments</title>
+
+  <!-- Google Font Baloo 2 -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+
+  <!-- small inline critical style to avoid FOUC for header -->
   <style>
-    body {
-      font-family: 'Baloo 2', cursive;
-      background: linear-gradient(135deg, #fcb69f, #ffdde1);
-      margin: 0;
-      padding: 0;
-    }
-
-    header {
-      text-align: center;
-      padding: 20px 0;
-    }
-
     header h1 {
-      font-size: 3rem;
-      color: #fff;
-      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-    }
-
-    nav {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: white;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 10px 20px;
-      margin: 0 5px;
-      border-radius: 25px;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    .intro-text {
-      text-align: center;
-      color: white;
-      margin-bottom: 30px;
-      padding: 0 20px;
-    }
-
-    .intro-text h2 {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
-    }
-
-    .intro-text p {
-      font-size: 1.2rem;
-    }
-
-    .btn-custom {
-      border: none;
-      border-radius: 25px;
-      padding: 12px 30px;
-      font-size: 1.1rem;
-      margin: 10px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .btn-gallery {
-      background: linear-gradient(45deg, #ff9a9e, #fad0c4);
-      color: #fff;
-    }
-
-    .btn-gallery:hover {
-      opacity: 0.8;
-    }
-
-    .btn-start {
-      background: linear-gradient(45deg, #fbc2eb, #a6c1ee);
-      color: #fff;
-    }
-
-    .btn-start:hover {
-      opacity: 0.8;
-    }
-
-    .carousel-item img {
-      border-radius: 15px;
-      height: 400px;
-      object-fit: cover;
-    }
-
-    footer {
-      background-color: #222;
-      color: #fff;
-      padding: 30px 0;
-      margin-top: 50px;
-    }
-
-    footer p {
-      margin-bottom: 15px;
-      font-size: 1rem;
-    }
-
-    footer .social-icons a {
-      color: #fff;
-      font-size: 1.5rem;
-      margin: 0 10px;
-      transition: 0.3s;
-      text-decoration: none;
-    }
-
-    footer .social-icons a:hover {
-      color: #fcb69f;
-      transform: scale(1.2);
+      font-family: 'Baloo 2', cursive;
     }
   </style>
 </head>
 
 <body>
   <header>
-    <div class="logo">My Business</div>
-    <nav>
-      <div class="div-nav">
-        <div class="navbar"><a href="homepage.html">Home</a></div>
-        <div class="navbar"><a href="about.html">About</a></div>
-        <div class="navbar"><a href="media.html">Gallery</a></div>
-        <div class="navbar"><a href="faq.html">FAQ</a></div>
-        <div class="navbar"><a href="contact.html">Contact</a></div>
-      </div>
-    </nav>
+    <div class="container header-inner">
+      <div class="logo">Magic Moments</div>
+      <nav class="nav-main">
+        <div class="div-nav">
+          <a class="nav-link" href="homepage.html">Home</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link" href="media.html">Gallery</a>
+          <a class="nav-link active" href="faq.html">FAQ</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <h1>Frequently Asked Questions</h1>
-    <div class="faq-item">
-      <div class="faq-question">Question 1?</div>
-      <div class="faq-answer" style="display:none;">Answer 1</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">Question 2?</div>
-      <div class="faq-answer" style="display:none;">Answer 2</div>
-    </div>
+  <main class="container faq-page">
+    <section class="intro-text">
+      <h2>Frequently Asked Questions</h2>
+      <p>Here you can find answers to the most common questions about bookings, editing, and delivery.</p>
+    </section>
+
+    <section class="faq-layout">
+      <!-- Left column: search + quick info -->
+      <aside class="faq-side">
+
+        <div class="faq-side-card">
+          <h4>Quick Info</h4>
+          <ul class="quick-list">
+            <li>Regular delivery time: up to 14 business days after the photoshoot.</li>
+            <li>Basic editing is included in all packages.</li>
+            <li>Premium prints and paper available upon request.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Right column: questions -->
+      <section class="faq-list" id="faq-list">
+        <article class="faq-item" id="faq-booking">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-booking">
+            How do I book a photoshoot?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-booking" class="faq-answer" hidden>
+            <p>You can fill out the contact form on the 'Contact' page, send an email, or call us. After setting a date,
+              we’ll send you a short preparation form, and a deposit will secure your booking.</p>
+          </div>
+        </article>
+
+        <article class="faq-item" id="faq-pricing">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-pricing">
+            What are the prices and what does a package include?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-pricing" class="faq-answer" hidden>
+            <p>We offer Basic, Premium, and Event packages. Each package includes a set time for shooting, a number of
+              edited images, and basic retouching. For exact details, see the pricing page or request a quote.</p>
+          </div>
+        </article>
+
+        <article class="faq-item" id="faq-delivery">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-delivery">
+            How long does it take to receive the final photos?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-delivery" class="faq-answer" hidden>
+            <p>Initial digital delivery usually takes 7–14 business days. Packages with extended editing may take
+              longer; we’ll always update you when booking.</p>
+          </div>
+        </article>
+
+        <article class="faq-item" id="faq-retouch">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-retouch">
+            Do you retouch the photos? What is included?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-retouch" class="faq-answer" hidden>
+            <p>Yes — basic retouching is included (exposure, color correction, minor fixes). Detailed retouching or
+              compositing can be added for an extra fee upon request.</p>
+          </div>
+        </article>
+
+        <article class="faq-item" id="faq-prints">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-prints">
+            Do you provide prints? In what formats?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-prints" class="faq-answer" hidden>
+            <p>Yes — a variety of premium papers and formats are available, from standard sizes to gallery-level prints.
+              Custom-designed albums are also available.</p>
+          </div>
+        </article>
+
+        <article class="faq-item" id="faq-travel">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-travel">
+            Do you offer photoshoots outside the studio? Is there an extra fee?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-travel" class="faq-answer" hidden>
+            <p>Yes — we travel to locations and homes around Jerusalem and nearby areas. For longer distances or special
+              trips, travel fees may apply.</p>
+          </div>
+        </article>
+
+        <article class="faq-item" id="faq-cancellation">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-cancellation">
+            What is your cancellation and rescheduling policy?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-cancellation" class="faq-answer" hidden>
+            <p>You may cancel or reschedule within 2 days before the booking date. Deposits are refundable or
+              transferable depending on the terms in the agreement. We’ll explain this in detail during booking.</p>
+          </div>
+        </article>
+
+        <article class="faq-item" id="faq-payment">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-payment">
+            What payment methods do you accept?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-payment" class="faq-answer" hidden>
+            <p>We accept cash, bank transfer, and credit card payments. A deposit is required to secure your booking.
+            </p>
+          </div>
+        </article>
+
+        <article class="faq-item" id="faq-custom">
+          <button class="faq-question" aria-expanded="false" aria-controls="ans-custom">
+            I have a special request or idea — is that possible?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="ans-custom" class="faq-answer" hidden>
+            <p>Of course — we’d love to hear your ideas and customize the experience. Send us a short description
+              through the 'Contact' page and we’ll arrange a call or meeting.</p>
+          </div>
+        </article>
+      </section>
+    </section>
   </main>
 
   <footer>
-    <div class="container text-center">
+    <div class="container footer-inner">
       <p>© 2025 Magic Moments. All rights reserved.</p>
       <div class="social-icons">
-        <a href="#" target="_blank"><i class="fa-solid fa-globe"></i></a>
-        <a href="https://www.youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-        <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" aria-label="Website">Website</a>
+        <a href="#" aria-label="YouTube">YouTube</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
       </div>
     </div>
   </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(".faq-question");
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          const answer = button.nextElementSibling;
+
+          // סוגר/פותח בלחיצה
+          answer.classList.toggle("show");
+
+          // שינוי חץ למעלה/למטה
+          button.querySelector("i").classList.toggle("fa-chevron-down");
+          button.querySelector("i").classList.toggle("fa-chevron-up");
+        });
+      });
+    });
+  </script>
   <link href="./css/style.css" rel="stylesheet">
+  <script src="./js/script.js"></script>
+
+  <!-- <script src="js/script.js" defer></script> -->
 </body>
 
 </html>
