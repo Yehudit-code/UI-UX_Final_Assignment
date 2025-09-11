@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2&display=swap');
+
 /* ===================================
    RESET + General
 =================================== */
@@ -9,7 +11,6 @@
 
 body {
   font-family: 'Baloo 2', cursive;
-  /* הפונט המעודן שבחרת */
   line-height: 1.6;
   background: linear-gradient(135deg, #fcb69f, #ffdde1);
   color: #333;
@@ -30,30 +31,6 @@ header h1 {
   color: #fff;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
-
-/* ===================================
-   NAVBAR
-=================================== */
-
-/* nav ul li {
-  display: inline-block; */
-/* חשוב, שלא יתפרקו */
-/* } */
-/* 
-nav ul li a {
-  text-decoration: none;
-  color: white;
-  background: rgba(255, 255, 255, 0.2);
-  padding: 10px 20px;
-  border-radius: 25px;
-  transition: 0.3s;
-} */
-
-/* nav ul {
-  display: flex;
-  list-style: none;
-  gap: 15px;
-} */
 
 /* איקון Burger – מוסתר במסך גדול */
 .burger {
@@ -126,10 +103,33 @@ nav ul li a {
 /* ===================================
    CAROUSEL
 =================================== */
-.carousel-item img {
+/* .carousel-item img {
   border-radius: 15px;
   height: 400px;
   object-fit: cover;
+} */
+/* Carousel */
+
+.carousel-item img {
+  border-radius: 15px;
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.carousel-caption h5 {
+  font-size: 2rem;
+  background: rgba(0, 0, 0, 0.4);
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 15px;
+}
+
+@media (max-width: 768px) {
+  .carousel-item img {
+    max-height: 300px;
+  }
 }
 
 /* ===================================
@@ -152,7 +152,7 @@ footer .social-icons a {
   font-size: 1.5rem;
   margin: 0 10px;
   transition: 0.3s;
-  text-decoration: none;
+  /* text-decoration: none; */
 }
 
 footer .social-icons a:hover {
@@ -160,12 +160,110 @@ footer .social-icons a:hover {
   transform: scale(1.2);
 }
 
-/* ===================================
-   ABOUT PAGE
-=================================== */
-.about-section {
-  display: flex;
-  gap: 20px;
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 3rem auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 1.5rem;
+  backdrop-filter: blur(5px);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* .card img {
+  width: 100%;
+  border-radius: 50%;
+  margin-bottom: 1em;
+}
+
+.card h3 {
+  margin-bottom: 0.5em;
+  color: #fff;
+}
+
+.card p {
+  margin-bottom: 1em;
+  color: #fff;
+} */
+.card img {
+  width: 100%;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.card h3,
+.card p {
+  color: #fff;
+}
+
+/* Side Banners */
+.side-banner {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #ffdde1, #fcb69f71);
+  padding: 1rem 1.5rem;
+  border-radius: 25px;
+  width: 240px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  z-index: 1000;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.left-banner {
+  left: 15px;
+}
+
+.right-banner {
+  right: 15px;
+}
+
+@media (max-width: 768px) {
+  .side-banner {
+    display: none;
+  }
+}
+
+.btn-readmore {
+  background: linear-gradient(45deg, #fbc2eb, #a6c1ee);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-readmore:hover {
+  opacity: 0.8;
+}
+
+/* More text */
+.more-text {
+  margin-top: 0.5em;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===================================
@@ -183,18 +281,13 @@ header h1 {
   margin: 0.5em 0 0.2em;
 }
 
-nav {
-  margin-bottom: 1em;
-}
-
 nav a {
-  display: inline-block;
-  margin: 0.3em;
-  padding: 0.6em 1em;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.25);
-  color: #fff;
   text-decoration: none;
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  margin: 0 5px;
+  border-radius: 25px;
   transition: 0.3s;
 }
 
@@ -536,6 +629,28 @@ footer {
   text-decoration: none;
 }
 
+
+/*   THANK YOU PAGE - Animation*/
+
+.thankyou-box {
+  opacity: 0;
+  /* start invisible */
+  transform: translateY(-30px);
+  /* start slightly above */
+  animation: fadeInDown 1s forwards;
+  /* apply animation */
+}
+
+@keyframes fadeInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
 /* RESPONSIVE DESIGN */
 @media (max-width: 768px) {
   .contact-container {
@@ -544,9 +659,6 @@ footer {
   }
 }
 
-/* ===================================
-   RESPONSIVE DESIGN
-=================================== */
 @media (max-width: 768px) {
   .contact-container {
     grid-template-columns: 1fr;
@@ -554,7 +666,58 @@ footer {
   }
 }
 
+/* במסכים קטנים – מסתירים תפריט, מציגים בורגר */
 @media (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+    position: absolute;
+    top: 70px;
+    right: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    text-decoration: none;
+
+  }
+
+  /* /// */
+  /* nav a {
+  text-decoration: none;
+  color: white;
+  background: rgba(255,255,255,0.2);
+  padding: 10px 20px;
+  margin: 0 5px;
+  border-radius: 25px;
+  transition: 0.3s;
+} */
+
+  nav a:hover,
+  nav a.active {
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  .burger {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 5%;
+  }
+
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+}
+
+/* @media (max-width: 768px) {
   .nav-links {
     position: absolute;
     top: 60px;
@@ -575,5 +738,16 @@ footer {
 
   .burger {
     display: flex;
+  }
+} */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .side-banner {
+    display: none;
+  }
+
+  .carousel-item img {
+    height: 300px;
   }
 }

@@ -12,194 +12,139 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
 
-  <style>
-    body {
-      font-family: 'Baloo 2', cursive;
-      background: linear-gradient(135deg, #fcb69f, #ffdde1);
-      margin: 0;
-      padding: 0;
-    }
+  <!-- AOS Animation -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 
-    header {
-      text-align: center;
-      padding: 20px 0;
-    }
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    header h1 {
-      font-size: 3rem;
-      color: #fff;
-      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-    }
-
-    nav {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: white;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 10px 20px;
-      margin: 0 5px;
-      border-radius: 25px;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    .intro-text {
-      text-align: center;
-      color: white;
-      margin-bottom: 30px;
-      padding: 0 20px;
-    }
-
-    .intro-text h2 {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
-    }
-
-    .intro-text p {
-      font-size: 1.2rem;
-    }
-
-    .btn-custom {
-      border: none;
-      border-radius: 25px;
-      padding: 12px 30px;
-      font-size: 1.1rem;
-      margin: 10px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .btn-gallery {
-      background: linear-gradient(45deg, #ff9a9e, #fad0c4);
-      color: #fff;
-    }
-
-    .btn-gallery:hover {
-      opacity: 0.8;
-    }
-
-    .btn-start {
-      background: linear-gradient(45deg, #fbc2eb, #a6c1ee);
-      color: #fff;
-    }
-
-    .btn-start:hover {
-      opacity: 0.8;
-    }
-
-    .carousel-item img {
-      border-radius: 15px;
-      height: 400px;
-      object-fit: cover;
-    }
-
-    footer {
-      background-color: #222;
-      color: #fff;
-      padding: 30px 0;
-      margin-top: 50px;
-    }
-
-    footer p {
-      margin-bottom: 15px;
-      font-size: 1rem;
-    }
-
-    footer .social-icons a {
-      color: #fff;
-      font-size: 1.5rem;
-      margin: 0 10px;
-      transition: 0.3s;
-      text-decoration: none;
-    }
-
-    footer .social-icons a:hover {
-      color: #fcb69f;
-      transform: scale(1.2);
-    }
-  </style>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
-  <!-- <header>
-    <h1>Magic Moments ✨</h1>
-    <nav>
-      <div class="div-nav">
-        <div class="nav-item"><a href="homepage.html">Home</a></div>
-        <div class="nav-item"><a href="about.html">About</a></div>
-        <div class="nav-item"><a href="media.html">Gallery</a></div>
-        <div class="nav-item"><a href="faq.html">FAQ</a></div>
-        <div class="nav-item"><a href="contact.html">Contact</a></div>
-      </div>
-    </nav>
-  </header> -->
-
   <header>
     <h1>Magic Moments ✨</h1>
-    <nav>
-      <a href="homepage.html">Home</a>
+    <button class="burger d-md-none" id="burgerBtn">
+      <i class="fa fa-bars"></i>
+    </button>
+    <nav id="mainNav">
+      <a href="homepage.html" class="active">Home</a>
       <a href="about.html">About</a>
-      <a href="media.html" class="active">Gallery</a>
+      <a href="media.html">Gallery</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main>
-    <div class="intro-text">
-      <h2>Your Magical Moments</h2>
-      <p>Every smile, every laugh, every emotion – captured in stunning photos to warm your heart for years to come.</p>
-      <a href="media.html" class="btn btn-custom btn-gallery">My Gallery 📸</a>
-      <a href="contact.html" class="btn btn-custom btn-start">Let's Get Started 💖</a>
-    </div>
-
-    <div id="carouselExample" class="carousel slide container mb-5" data-bs-ride="carousel" data-bs-interval="3000">
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <img src="images/IMG_2847.JPG" class="d-block w-100" alt="Slide 1">
-        </div>
-        <div class="carousel-item">
-          <img src="images/IMG_2866.JPG" class="d-block w-100" alt="Slide 2">
-        </div>
-        <div class="carousel-item">
-          <img src="images/IMG_2886.JPG" class="d-block w-100" alt="Slide 3">
-        </div>
-        <div class="carousel-item">
-          <img src="images/IMG_2915.JPG" class="d-block w-100" alt="Slide 4">
+    <!-- Full Width Carousel -->
+    <section class="carousel-section py-4">
+      <div class="container">
+        <div id="mainCarousel" class="carousel slide shadow-lg rounded-3 overflow-hidden" data-bs-ride="carousel"
+          data-bs-interval="4500">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="images/IMG_2847.JPG" class="d-block w-100" alt="Moment 1">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Capturing Every Smile</h5>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/IMG_2866.JPG" class="d-block w-100" alt="Moment 2">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Memories That Last Forever</h5>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/IMG_2886.JPG" class="d-block w-100" alt="Moment 3">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Emotions in Every Frame</h5>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/IMG_2915.JPG" class="d-block w-100" alt="Moment 4">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Stories Told Through Photography</h5>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
         </div>
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
+    </section>
+
+    <!-- Info Cards Section -->
+    <section class="about-cards container my-5">
+      <div class="card" data-aos="fade-up" onclick="window.location='about.html'">
+        <img src="images/6e1af5b4-cc3d-4fbf-bb0f-f35bac61e989.png" alt="Photography Info">
+        <h3>Professional Photography</h3>
+        <p>Discover how we capture the most magical moments for weddings, events, and portraits.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="100" onclick="window.location='media.html'">
+        <img src="images/IMG_2886.JPG" alt="Gallery">
+        <h3>Our Gallery</h3>
+        <p>Explore stunning photos that tell beautiful stories and preserve precious memories.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="200" onclick="window.location='contact.html'">
+        <img src="images/IMG_2915.JPG" alt="Booking Info">
+        <h3>Book a Session</h3>
+        <p>Get in touch with us to schedule your personalized photography session.</p>
+      </div>
+    </section>
+
+    <!-- Video gallery (YouTube links provided) -->
+    <section class="video-gallery py-5" id="videoGallery">
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/e9s_ipBq5XA" title="Video 2" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/PIrpZXSH-KA" title="Video 1" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+    <!-- Side Banners -->
+    <!-- Side Banners (shown only on large screens) -->
+    <div class="side-banner left-banner d-none d-lg-flex" data-aos="fade-right">
+      <p>Special Offer: Book your session this month and get a free print!</p>
+    </div>
+    <div class="side-banner right-banner d-none d-lg-flex" data-aos="fade-left">
+      <p>Follow us on Instagram for the latest magical moments!</p>
     </div>
   </main>
+
   <footer>
     <div class="container text-center">
       <p>© 2025 Magic Moments. All rights reserved.</p>
       <div class="social-icons">
-        <a href="#" target="_blank"><i class="fa-solid fa-globe"></i></a>
+        <a href="#"><i class="fa-solid fa-globe"></i></a>
         <a href="https://www.youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-        <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
       </div>
     </div>
   </footer>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <link href="./css/style.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script src="./js/script.js"></script>
+  <link rel="stylesheet" href="css/style.css">
 </body>
 
 </html>

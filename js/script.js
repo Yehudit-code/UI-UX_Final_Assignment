@@ -48,13 +48,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // ================================
   // Burger menu (mobile navigation)
   // ================================
-  const burger = document.querySelector('.burger');
-  const navLinks = document.querySelector('.nav-links');
-  if (burger && navLinks) {
-    burger.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-    });
-  }
+  // const burger = document.querySelector('.burger');
+  // const navLinks = document.querySelector('.nav-links');
+  // if (burger && navLinks) {
+  //   burger.addEventListener('click', () => {
+  //     navLinks.classList.toggle('active');
+  //   });
+  // }
+
+  const burgerBtn = document.getElementById("burgerBtn");
+  const nav = document.getElementById("mainNav");
+
+  burgerBtn.addEventListener("click", () => {
+    nav.classList.toggle("show");
+  });
+
 
   // ================================
   // Footer current year
@@ -227,3 +235,25 @@ document.addEventListener('DOMContentLoaded', function () {
   })();
 
 });
+
+// ================================
+// ABOUT PAGE - Read More toggle
+// ================================
+// Toggle "READ MORE" text for each card
+const buttons = document.querySelectorAll('.btn-readmore');
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    const card = button.closest('.card');
+    const moreText = card.querySelector('.more-text');
+
+    if (moreText.hasAttribute('hidden')) {
+      moreText.removeAttribute('hidden');
+      button.textContent = "SHOW LESS";
+    } else {
+      moreText.setAttribute('hidden', '');
+      button.textContent = "READ MORE";
+    }
+  });
+});
+
