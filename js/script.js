@@ -1,4 +1,3 @@
-// Run after DOM loaded
 document.addEventListener("DOMContentLoaded", () => {
 
   // ================================
@@ -16,18 +15,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // FAQ accordion functionality
   // ================================
   document.querySelectorAll(".faq-question").forEach(q => {
-    q.addEventListener("click", () => {
-      const answer = q.nextElementSibling;
-      if (answer) {
+    const answer = q.nextElementSibling;
+    if (answer) {
+      q.addEventListener("click", () => {
         answer.style.display = answer.style.display === "none" ? "block" : "none";
-      }
-    });
+      });
+    }
   });
 
   // ================================
   // Contact form validation
   // ================================
   const emailField = document.getElementById("email");
+  const contactForm = document.querySelector(".contact-form");
+
   function validateForm() {
     if (emailField && (!emailField.value.includes("@") || !emailField.value.includes("."))) {
       alert("Please enter a valid email");
@@ -36,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   }
 
-  const contactForm = document.querySelector(".contact-form");
   if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
       if (!validateForm()) {
@@ -48,21 +48,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // ================================
   // Burger menu (mobile navigation)
   // ================================
-  // const burger = document.querySelector('.burger');
-  // const navLinks = document.querySelector('.nav-links');
-  // if (burger && navLinks) {
-  //   burger.addEventListener('click', () => {
-  //     navLinks.classList.toggle('active');
-  //   });
-  // }
-
   const burgerBtn = document.getElementById("burgerBtn");
   const nav = document.getElementById("mainNav");
 
-  burgerBtn.addEventListener("click", () => {
-    nav.classList.toggle("show");
-  });
-
+  if (burgerBtn && nav) {
+    burgerBtn.addEventListener("click", () => {
+      nav.classList.toggle("show");
+    });
+  }
 
   // ================================
   // Footer current year
@@ -74,15 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ================================
   // Gallery + Lightbox functionality
-  // Supports images and YouTube videos
   // ================================
   const lightbox = document.getElementById("lightbox");
   const items = document.querySelectorAll(".gallery-item");
   let currentIndex = 0;
 
-  // Function to open a gallery item in the Lightbox
   function showItem(index) {
-    // Wrap around index
+    if (!lightbox || items.length === 0) return;
+
     if (index < 0) index = items.length - 1;
     if (index >= items.length) index = 0;
     currentIndex = index;
@@ -93,15 +85,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // Clear previous content
     lightbox.innerHTML = '';
 
-    // Create close button
+    // Close button
     const close = document.createElement('span');
     close.className = 'close';
     close.innerHTML = '&times;';
     lightbox.appendChild(close);
 
-    // Add image or video depending on type
+    // Add image or video
     if (videoUrl) {
-      // Video: YouTube iframe
       const iframe = document.createElement('iframe');
       iframe.src = videoUrl + "?autoplay=1";
       iframe.frameBorder = "0";
@@ -110,15 +101,17 @@ document.addEventListener("DOMContentLoaded", () => {
       iframe.className = "lightbox-video";
       lightbox.appendChild(iframe);
     } else {
-      // Image
-      const img = document.createElement('img');
-      img.src = item.querySelector('img').src;
-      img.alt = item.querySelector('img').alt;
-      img.className = 'lightbox-content';
-      lightbox.appendChild(img);
+      const imgEl = item.querySelector('img');
+      if (imgEl) {
+        const img = document.createElement('img');
+        img.src = imgEl.src;
+        img.alt = imgEl.alt || '';
+        img.className = 'lightbox-content';
+        lightbox.appendChild(img);
+      }
     }
 
-    // Add Prev / Next buttons if multiple items exist
+    // Prev/Next buttons
     if (items.length > 1) {
       const prev = document.createElement('a');
       prev.className = 'prev';
@@ -142,118 +135,107 @@ document.addEventListener("DOMContentLoaded", () => {
     // Show Lightbox
     lightbox.style.display = 'flex';
 
-    // Close Lightbox on close button or background click
     close.addEventListener('click', () => lightbox.style.display = 'none');
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) lightbox.style.display = 'none';
     });
   }
 
-  // Add click event to each gallery item
   items.forEach((item, i) => {
     item.addEventListener('click', () => showItem(i));
   });
 
-});
-
-// English comments only: JS for FAQ interactions (accordion, search, deep-link)
-document.addEventListener('DOMContentLoaded', function () {
+  // ================================
+  // FAQ interactions (accordion + search + deep-link)
+  // ================================
   const faqList = document.getElementById('faq-list');
   const searchInput = document.getElementById('faq-search');
 
-  // initialize all question buttons
-  faqList.querySelectorAll('.faq-item').forEach(item => {
-    const btn = item.querySelector('.faq-question');
-    const ans = item.querySelector('.faq-answer');
+  if (faqList) {
+    faqList.querySelectorAll('.faq-item').forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      const ans = item.querySelector('.faq-answer');
 
-    // ensure accessible attributes
-    const ansId = ans.id || ('ans-' + Math.random().toString(36).slice(2, 8));
-    ans.id = ansId;
-    btn.setAttribute('aria-controls', ansId);
-    btn.setAttribute('aria-expanded', 'false');
+      if (!btn || !ans) return;
 
-    // click toggles answer
-    btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      // close other open items (optional: keep this line to have only one open at a time)
-      faqList.querySelectorAll('.faq-question').forEach(b => {
-        if (b !== btn) {
-          b.setAttribute('aria-expanded', 'false');
-          const otherAns = document.getElementById(b.getAttribute('aria-controls'));
-          if (otherAns) otherAns.hidden = true;
-          const icon = b.querySelector('.faq-icon');
-          if (icon) icon.textContent = '+';
-        }
-      });
+      const ansId = ans.id || ('ans-' + Math.random().toString(36).slice(2, 8));
+      ans.id = ansId;
+      btn.setAttribute('aria-controls', ansId);
+      btn.setAttribute('aria-expanded', 'false');
 
-      btn.setAttribute('aria-expanded', String(!expanded));
-      ans.hidden = expanded; // if previously open -> hide, else show
-      const icon = btn.querySelector('.faq-icon');
-      if (icon) icon.textContent = expanded ? '+' : '−';
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        faqList.querySelectorAll('.faq-question').forEach(b => {
+          if (b !== btn) {
+            b.setAttribute('aria-expanded', 'false');
+            const otherAns = document.getElementById(b.getAttribute('aria-controls'));
+            if (otherAns) otherAns.hidden = true;
+            const icon = b.querySelector('.faq-icon');
+            if (icon) icon.textContent = '+';
+          }
+        });
 
-      // update URL hash for deep-link
-      const parent = item.id;
-      if (!expanded && parent) {
-        history.replaceState(null, '', '#' + parent);
-      } else {
-        history.replaceState(null, '', ' ');
-      }
-    });
-  });
+        btn.setAttribute('aria-expanded', String(!expanded));
+        ans.hidden = expanded;
+        const icon = btn.querySelector('.faq-icon');
+        if (icon) icon.textContent = expanded ? '+' : '−';
 
-  // Search/filter functionality (simple keyword match)
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
-      document.querySelectorAll('.faq-item').forEach(item => {
-        const text = (item.innerText || '').toLowerCase();
-        if (!q || text.indexOf(q) !== -1) {
-          item.style.display = '';
+        const parent = item.id;
+        if (!expanded && parent) {
+          history.replaceState(null, '', '#' + parent);
         } else {
-          item.style.display = 'none';
+          history.replaceState(null, '', ' ');
         }
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        faqList.querySelectorAll('.faq-item').forEach(item => {
+          const text = (item.innerText || '').toLowerCase();
+          item.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
+        });
+      });
+    }
+
+    // Deep-link handling
+    (function openFromHash() {
+      const hash = location.hash.replace('#', '');
+      if (!hash) return;
+      const target = document.getElementById(hash);
+      if (target) {
+        const btn = target.querySelector('.faq-question');
+        const ans = target.querySelector('.faq-answer');
+        if (btn && ans) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          btn.setAttribute('aria-expanded', 'true');
+          ans.hidden = false;
+          const icon = btn.querySelector('.faq-icon');
+          if (icon) icon.textContent = '−';
+        }
+      }
+    })();
   }
 
-  // Deep-link handling: open item if URL contains hash
-  (function openFromHash() {
-    const hash = location.hash.replace('#', '');
-    if (!hash) return;
-    const target = document.getElementById(hash);
-    if (target) {
-      const btn = target.querySelector('.faq-question');
-      const ans = target.querySelector('.faq-answer');
-      if (btn && ans) {
-        btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        btn.setAttribute('aria-expanded', 'true');
-        ans.hidden = false;
-        const icon = btn.querySelector('.faq-icon');
-        if (icon) icon.textContent = '−';
+  // ================================
+  // ABOUT PAGE - Read More toggle (cards)
+  // ================================
+  document.querySelectorAll('.btn-readmore').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.card');
+      if (!card) return;
+      const moreText = card.querySelector('.more-text');
+      if (!moreText) return;
+
+      if (moreText.hasAttribute('hidden')) {
+        moreText.removeAttribute('hidden');
+        button.textContent = "SHOW LESS";
+      } else {
+        moreText.setAttribute('hidden', '');
+        button.textContent = "READ MORE";
       }
-    }
-  })();
-
-});
-
-// ================================
-// ABOUT PAGE - Read More toggle
-// ================================
-// Toggle "READ MORE" text for each card
-const buttons = document.querySelectorAll('.btn-readmore');
-
-buttons.forEach(button => {
-  button.addEventListener('click', () => {
-    const card = button.closest('.card');
-    const moreText = card.querySelector('.more-text');
-
-    if (moreText.hasAttribute('hidden')) {
-      moreText.removeAttribute('hidden');
-      button.textContent = "SHOW LESS";
-    } else {
-      moreText.setAttribute('hidden', '');
-      button.textContent = "READ MORE";
-    }
+    });
   });
-});
 
+});
